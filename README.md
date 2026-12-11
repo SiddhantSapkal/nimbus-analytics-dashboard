@@ -8,6 +8,8 @@ customised into a cohesive SaaS revenue workspace, and every screen is powered
 by JSON fixtures or a REST API through a single data-access layer.
 
 > **Repository:** <https://github.com/SiddhantSapkal/nimbus-analytics-dashboard>
+>
+> **Live demo:** <https://siddhantsapkal.github.io/nimbus-analytics-dashboard/>
 
 ![Nimbus Analytics overview](docs/screenshots/overview.png)
 
