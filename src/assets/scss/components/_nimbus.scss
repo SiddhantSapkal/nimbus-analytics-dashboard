@@ -4,8 +4,8 @@
 // ============================================================
 
 :root {
-    --nb-primary: #6366f1;
-    --nb-primary-rgb: 99, 102, 241;
+    --nb-primary: #5b5ee8;
+    --nb-primary-rgb: 91, 94, 232;
     --nb-primary-dark: #4f46e5;
     --nb-teal: #14b8a6;
     --nb-amber: #f59e0b;
@@ -17,7 +17,7 @@
     --nb-border: #e5e9f2;
     --nb-border-strong: #d5dbe9;
     --nb-text: #172033;
-    --nb-muted: #6b7891;
+    --nb-muted: #5f6b82;
     --nb-sidebar: #111827;
     --nb-sidebar-2: #0b1220;
     --nb-sidebar-text: #aab4c8;
@@ -791,7 +791,7 @@ h6 {
     &.active,
     &.healthy {
         background: rgba(20, 184, 166, .12);
-        color: #0f9488;
+        color: #0f766e;
     }
 
     &.pending,
@@ -953,7 +953,7 @@ h6 {
 
         &.teal {
             background: rgba(20, 184, 166, .12);
-            color: #0f9488;
+            color: #0f766e;
         }
 
         &.amber {
@@ -974,7 +974,7 @@ h6 {
         padding: 3px 8px;
         border-radius: 999px;
         background: rgba(20, 184, 166, .11);
-        color: #0f9488;
+        color: #0f766e;
         font-size: .7rem;
         font-weight: 800;
 
@@ -1096,7 +1096,7 @@ h6 {
     }
 
     span {
-        color: #0f9488;
+        color: #0f766e;
         font-size: .75rem;
         font-weight: 800;
     }
@@ -1311,7 +1311,7 @@ h6 {
 
         &.success {
             background: rgba(20, 184, 166, .12);
-            color: #0f9488;
+            color: #0f766e;
         }
 
         &.warning {
@@ -1471,7 +1471,7 @@ h6 {
         }
 
         span {
-            color: #0f9488;
+            color: #0f766e;
             font-size: .67rem;
             font-weight: 800;
         }
@@ -1762,7 +1762,7 @@ h6 {
         font-size: 2.1rem;
         font-weight: 800;
         letter-spacing: -1.5px;
-        color: #0f9488;
+        color: #0f766e;
         line-height: 1;
     }
 
@@ -1872,7 +1872,7 @@ h6 {
         align-items: center;
         gap: 3px;
         margin-top: 5px;
-        color: #0f9488;
+        color: #0f766e;
         font-size: .69rem;
         font-weight: 800;
 
@@ -1998,7 +1998,7 @@ h6 {
     animation: nb-toast-in .28s ease both;
 
     i {
-        color: #0f9488;
+        color: #0f766e;
         font-size: 1rem;
     }
 
