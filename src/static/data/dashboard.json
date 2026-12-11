@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-11T09:00:00Z",
+    "currency": "USD",
+    "timezone": "UTC"
+  },
+  "workspace": {
+    "name": "Nimbus Analytics",
+    "plan": "Scale",
+    "month": "December 2026"
+  },
+  "user": {
+    "name": "Siddhant Sapkal",
+    "role": "Workspace owner",
+    "initials": "SS",
+    "email": "siddhant@nimbus.app"
+  },
+  "summary": [
+    {
+      "id": "mrr",
+      "label": "Monthly recurring revenue",
+      "value": 128450,
+      "format": "currency",
+      "change": 12.4,
+      "sentiment": "positive",
+      "hint": "vs. last month",
+      "spark": [
+        92,
+        98,
+        95,
+        103,
+        108,
+        112,
+        118,
+        116,
+        121,
+        124,
+        127,
+        128
+      ]
+    },
+    {
+      "id": "customers",
+      "label": "Active customers",
+      "value": 1284,
+      "format": "number",
+      "change": 8.2,
+      "sentiment": "positive",
+      "hint": "vs. last month",
+      "spark": [
+        1020,
+        1044,
+        1061,
+        1088,
+        1105,
+        1114,
+        1140,
+        1168,
+        1182,
+        1201,
+        1240,
+        1284
+      ]
+    },
+    {
+      "id": "nrr",
+      "label": "Net revenue retention",
+      "value": 114.8,
+      "format": "percent",
+      "change": 3.6,
+      "sentiment": "positive",
+      "hint": "vs. last quarter",
+      "spark": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        114.2,
+        114.8
+      ]
+    },
+    {
+      "id": "churn",
+      "label": "Monthly churn rate",
+      "value": 1.9,
+      "format": "percent",
+      "change": -0.4,
+      "sentiment": "positive",
+      "hint": "vs. last month",
+      "spark": [
+        2.9,
+        2.8,
+        2.7,
+        2.7,
+        2.5,
+        2.4,
+        2.3,
+        2.2,
+        2.2,
+        2.1,
+        2.0,
+        1.9
+      ]
+    }
+  ],
+  "revenue": {
+    "labels": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "current": [
+      78500,
+      81200,
+      79900,
+      86400,
+      91800,
+      96300,
+      100200,
+      104800,
+      109400,
+      116300,
+      121700,
+      128450
+    ],
+    "previous": [
+      61200,
+      63800,
+      65400,
+      68900,
+      71400,
+      74800,
+      78200,
+      81900,
+      84600,
+      88900,
+      92700,
+      96800
+    ],
+    "change": 12.4,
+    "total": 128450
+  },
+  "planMix": [
+    {
+      "name": "Starter",
+      "value": 486,
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Growth",
+      "value": 392,
+      "color": "#6366f1"
+    },
+    {
+      "name": "Scale",
+      "value": 284,
+      "color": "#14b8a6"
+    },
+    {
+      "name": "Enterprise",
+      "value": 122,
+      "color": "#f59e0b"
+    }
+  ],
+  "channels": [
+    {
+      "name": "Organic search",
+      "visitors": 18420,
+      "conversion": 4.8,
+      "share": 38,
+      "color": "#6366f1"
+    },
+    {
+      "name": "Referrals",
+      "visitors": 11680,
+      "conversion": 6.2,
+      "share": 24,
+      "color": "#14b8a6"
+    },
+    {
+      "name": "Paid search",
+      "visitors": 8740,
+      "conversion": 3.4,
+      "share": 18,
+      "color": "#f59e0b"
+    },
+    {
+      "name": "Partnerships",
+      "visitors": 5820,
+      "conversion": 5.1,
+      "share": 12,
+      "color": "#ec4899"
+    },
+    {
+      "name": "Social",
+      "visitors": 3870,
+      "conversion": 2.6,
+      "share": 8,
+      "color": "#8b5cf6"
+    }
+  ],
+  "goals": [
+    {
+      "label": "New MRR",
+      "value": 24500,
+      "target": 30000,
+      "format": "currency",
+      "tone": "indigo"
+    },
+    {
+      "label": "Expansion MRR",
+      "value": 14200,
+      "target": 18000,
+      "format": "currency",
+      "tone": "teal"
+    },
+    {
+      "label": "Qualified trials",
+      "value": 68,
+      "target": 80,
+      "format": "number",
+      "tone": "amber"
+    }
+  ],
+  "recentTransactions": [
+    "INV-3041",
+    "INV-3042",
+    "INV-3043",
+    "INV-3044",
+    "INV-3045",
+    "INV-3046",
+    "INV-3047"
+  ],
+  "topCustomers": [
+    {
+      "customerId": "CUS-1002",
+      "revenue": 18400,
+      "growth": 18.2
+    },
+    {
+      "customerId": "CUS-1007",
+      "revenue": 16200,
+      "growth": 9.4
+    },
+    {
+      "customerId": "CUS-1021",
+      "revenue": 14850,
+      "growth": 22.6
+    },
+    {
+      "customerId": "CUS-1013",
+      "revenue": 13760,
+      "growth": 4.1
+    },
+    {
+      "customerId": "CUS-1027",
+      "revenue": 12140,
+      "growth": 11.8
+    }
+  ],
+  "activity": [
+    {
+      "type": "upgrade",
+      "title": "Brightline Labs upgraded to Enterprise",
+      "detail": "MRR increased by $2,310",
+      "time": "12 min ago",
+      "icon": "arrow-up-circle-fill",
+      "tone": "success"
+    },
+    {
+      "type": "payment",
+      "title": "Payment received from Quantum Ledger",
+      "detail": "INV-3041 \u00b7 $4,800.00",
+      "time": "48 min ago",
+      "icon": "check-circle-fill",
+      "tone": "primary"
+    },
+    {
+      "type": "trial",
+      "title": "Nori Health started a 14-day trial",
+      "detail": "Scale plan \u00b7 22 seats",
+      "time": "2 hrs ago",
+      "icon": "stars",
+      "tone": "warning"
+    },
+    {
+      "type": "risk",
+      "title": "Loop Finance failed a payment attempt",
+      "detail": "INV-3049 \u00b7 retry scheduled",
+      "time": "3 hrs ago",
+      "icon": "exclamation-triangle-fill",
+      "tone": "danger"
+    },
+    {
+      "type": "new",
+      "title": "Mirai Labs joined the Starter plan",
+      "detail": "Onboarding call booked for Friday",
+      "time": "5 hrs ago",
+      "icon": "person-plus-fill",
+      "tone": "info"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{% set title = 'Settings' %}
+{% set eyebrow = 'Workspace · Configuration' %}
+{% set filename = 'settings.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div class="page-intro">
+        <div class="intro-copy">
+            <h1>Workspace settings</h1>
+            <p>Manage your profile, notifications and the demo data source.</p>
+        </div>
+        <div class="intro-actions">
+            <span class="status-badge active" id="data-mode-badge">Local JSON</span>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <section class="panel mb-3">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Profile</h2>
+                        <p class="panel-sub">This information appears in the top bar and activity logs.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <form id="profile-form">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="drawer-avatar" id="profile-avatar">SS</span>
+                            <div>
+                                <strong class="d-block" style="font-size:.9rem;">Profile photo</strong>
+                                <span class="text-muted" style="font-size:.76rem;">Initials update automatically from your name.</span>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="profile-name">Full name</label>
+                                <input class="form-control" id="profile-name" name="name" value="Siddhant Sapkal" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profile-email">Work email</label>
+                                <input class="form-control" id="profile-email" name="email" type="email"
+                                    value="siddhant@nimbus.app" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profile-role">Role</label>
+                                <select class="form-select" id="profile-role" name="role">
+                                    <option>Workspace owner</option>
+                                    <option>Admin</option>
+                                    <option>Analyst</option>
+                                    <option>Billing manager</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profile-timezone">Timezone</label>
+                                <select class="form-select" id="profile-timezone" name="timezone">
+                                    <option>Asia/Kolkata (GMT+5:30)</option>
+                                    <option>Europe/London (GMT+0)</option>
+                                    <option>America/New_York (GMT−5)</option>
+                                    <option>Asia/Singapore (GMT+8)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary mt-4" type="submit">Save profile</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="panel mb-3">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Notifications</h2>
+                        <p class="panel-sub">Choose which events should reach your inbox.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <strong class="d-block" style="font-size:.83rem;">Payment failures</strong>
+                                <span class="text-muted" style="font-size:.75rem;">Get notified when a charge fails or is retried.</span>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="notify-payments" checked>
+                            </div>
+                        </div>
+                        <div class="divider-y my-0"></div>
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <strong class="d-block" style="font-size:.83rem;">New trials</strong>
+                                <span class="text-muted" style="font-size:.75rem;">Receive a summary when a trial starts.</span>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="notify-trials" checked>
+                            </div>
+                        </div>
+                        <div class="divider-y my-0"></div>
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <strong class="d-block" style="font-size:.83rem;">Weekly digest</strong>
+                                <span class="text-muted" style="font-size:.75rem;">A Monday morning summary of revenue and churn.</span>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="notify-digest" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Appearance</h2>
+                        <p class="panel-sub">Switch between the light and dark workspace themes.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <button class="theme-choice w-100" type="button" data-theme-choice="light">
+                                <span class="theme-preview theme-preview-light">
+                                    <span class="theme-preview-sidebar"></span>
+                                    <span class="theme-preview-body">
+                                        <span></span><span></span><span></span>
+                                    </span>
+                                </span>
+                                <span class="d-flex align-items-center justify-content-between mt-2">
+                                    <strong>Light</strong>
+                                    <i class="bi bi-check-circle-fill theme-check"></i>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="col-sm-6">
+                            <button class="theme-choice w-100" type="button" data-theme-choice="dark">
+                                <span class="theme-preview theme-preview-dark">
+                                    <span class="theme-preview-sidebar"></span>
+                                    <span class="theme-preview-body">
+                                        <span></span><span></span><span></span>
+                                    </span>
+                                </span>
+                                <span class="d-flex align-items-center justify-content-between mt-2">
+                                    <strong>Dark</strong>
+                                    <i class="bi bi-check-circle-fill theme-check"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <section class="panel mb-3">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Plan usage</h2>
+                        <p class="panel-sub">Scale plan · renews Jan 1, 2027.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="text-muted" style="font-size:.76rem;">Team seats</span>
+                        <strong style="font-size:.78rem;">14 / 20</strong>
+                    </div>
+                    <div class="progress mb-4" style="height:7px;background:var(--nb-surface-2);">
+                        <div class="progress-bar" style="width:70%;background:linear-gradient(90deg,#818cf8,#6366f1);"></div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="text-muted" style="font-size:.76rem;">API calls</span>
+                        <strong style="font-size:.78rem;">68k / 100k</strong>
+                    </div>
+                    <div class="progress mb-4" style="height:7px;background:var(--nb-surface-2);">
+                        <div class="progress-bar" style="width:68%;background:linear-gradient(90deg,#5eead4,#14b8a6);"></div>
+                    </div>
+                    <a class="btn btn-soft w-100" href="https://github.com/zuramai/mazer" target="_blank" rel="noreferrer">
+                        <i class="bi bi-arrow-up-right me-1"></i>Manage plan
+                    </a>
+                </div>
+            </section>
+
+            <section class="panel mb-3">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Data source</h2>
+                        <p class="panel-sub">How this demo loads its data.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="detail-grid" style="grid-template-columns:1fr;margin-bottom:14px;">
+                        <div class="detail-item">
+                            <span>Mode</span>
+                            <strong id="data-mode-label">Local JSON</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Fixtures</span>
+                            <strong>/data/*.json</strong>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size:.75rem;line-height:1.55;">
+                        Set <code>window.NIMBUS_CONFIG.apiBaseUrl</code> in
+                        <code>assets/static/js/config.js</code> to switch every table and chart to a REST API.
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Demo data</h2>
+                        <p class="panel-sub">Reset local changes at any time.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <p class="text-muted" style="font-size:.76rem;line-height:1.55;">
+                        Customers you add and transactions you mark as paid are stored in your browser. Resetting
+                        restores the original 32 customers and 40 invoices.
+                    </p>
+                    <button class="btn btn-outline-secondary w-100" type="button" id="reset-demo">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset demo data
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/pages/settings.js"></script>
+{% endblock %}

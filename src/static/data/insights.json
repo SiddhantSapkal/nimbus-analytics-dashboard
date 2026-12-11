@@ -1,0 +1,219 @@
+{
+  "mrrMovement": {
+    "labels": [
+      "New business",
+      "Expansion",
+      "Reactivation",
+      "Contraction",
+      "Churn"
+    ],
+    "values": [
+      9.4,
+      5.1,
+      1.2,
+      -2.7,
+      -6.3
+    ],
+    "startingMrr": 121800,
+    "endingMrr": 128500
+  },
+  "cohorts": [
+    {
+      "cohort": "Jul 2026",
+      "size": 68,
+      "retention": [
+        100,
+        94,
+        90,
+        87,
+        84,
+        82
+      ]
+    },
+    {
+      "cohort": "Aug 2026",
+      "size": 74,
+      "retention": [
+        100,
+        95,
+        92,
+        89,
+        86,
+        84
+      ]
+    },
+    {
+      "cohort": "Sep 2026",
+      "size": 81,
+      "retention": [
+        100,
+        96,
+        93,
+        91,
+        88,
+        87
+      ]
+    },
+    {
+      "cohort": "Oct 2026",
+      "size": 77,
+      "retention": [
+        100,
+        97,
+        94,
+        92,
+        90,
+        89
+      ]
+    },
+    {
+      "cohort": "Nov 2026",
+      "size": 92,
+      "retention": [
+        100,
+        98,
+        96,
+        94,
+        93,
+        92
+      ]
+    },
+    {
+      "cohort": "Dec 2026",
+      "size": 96,
+      "retention": [
+        100,
+        99,
+        97,
+        96,
+        95,
+        95
+      ]
+    }
+  ],
+  "retentionLabels": [
+    "Month 0",
+    "Month 1",
+    "Month 2",
+    "Month 3",
+    "Month 4",
+    "Month 5"
+  ],
+  "regions": [
+    {
+      "name": "North America",
+      "revenue": 52800,
+      "share": 41.1,
+      "color": "#6366f1"
+    },
+    {
+      "name": "Europe",
+      "revenue": 34100,
+      "share": 26.5,
+      "color": "#14b8a6"
+    },
+    {
+      "name": "Asia Pacific",
+      "revenue": 26950,
+      "share": 21.0,
+      "color": "#f59e0b"
+    },
+    {
+      "name": "Middle East & Africa",
+      "revenue": 9600,
+      "share": 7.5,
+      "color": "#ec4899"
+    },
+    {
+      "name": "Latin America",
+      "revenue": 5000,
+      "share": 3.9,
+      "color": "#8b5cf6"
+    }
+  ],
+  "nps": {
+    "score": 62,
+    "promoters": 68,
+    "passives": 21,
+    "detractors": 11,
+    "responses": 412
+  },
+  "featureAdoption": [
+    {
+      "name": "Dashboards",
+      "value": 92
+    },
+    {
+      "name": "Alerts",
+      "value": 78
+    },
+    {
+      "name": "Scheduled reports",
+      "value": 64
+    },
+    {
+      "name": "API access",
+      "value": 51
+    },
+    {
+      "name": "SSO",
+      "value": 37
+    }
+  ],
+  "revenueByPlan": {
+    "labels": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "series": [
+      {
+        "name": "Enterprise",
+        "data": [
+          38200,
+          39600,
+          41300,
+          43100,
+          45200,
+          46800
+        ]
+      },
+      {
+        "name": "Scale",
+        "data": [
+          28900,
+          30100,
+          31400,
+          32800,
+          34100,
+          35200
+        ]
+      },
+      {
+        "name": "Growth",
+        "data": [
+          18200,
+          18900,
+          19700,
+          20600,
+          21400,
+          22300
+        ]
+      },
+      {
+        "name": "Starter",
+        "data": [
+          9800,
+          10100,
+          10400,
+          10800,
+          11200,
+          11600
+        ]
+      }
+    ]
+  }
+}

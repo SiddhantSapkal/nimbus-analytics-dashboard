@@ -4,26 +4,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nimbus Analytics — a data-driven subscription analytics dashboard built on Mazer.">
     <title>{{ title }} - {{ web_title }}</title>
     {% block stylesfirst %}{% endblock %}
     <link rel="stylesheet" href="assets/scss/app.scss">
     <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/x-icon">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.png" type="image/png">
+    <link rel="shortcut icon" href="assets/static/images/logo/favicon-nimbus.svg" type="image/svg+xml">
     {% block styles %}{% endblock %}
 </head>
 
 <body>
+    <script src="assets/static/js/config.js"></script>
     <script src="assets/static/js/initTheme.js"></script>
     <div id="app">
         <div id="sidebar">
             {% include "src/layouts/sidebar.html" %}
         </div>
         <div id="main">
-            <header class="mb-3">
-                <a href="#" class="burger-btn d-block d-xl-none">
-                    <i class="bi bi-justify fs-3"></i>
-                </a>
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <a href="#" class="burger-btn d-block d-xl-none" aria-label="Open menu">
+                        <i class="bi bi-list fs-4"></i>
+                    </a>
+                    <div>
+                        <p class="topbar-eyebrow">{{ eyebrow if eyebrow else 'Nimbus workspace' }}</p>
+                        <h1 class="topbar-title">{{ title }}</h1>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <form class="global-search" id="global-search-form" role="search">
+                        <i class="bi bi-search"></i>
+                        <input type="search" id="global-search-input" placeholder="Search customers, invoices…"
+                            aria-label="Search customers and invoices" autocomplete="off">
+                        <kbd>/</kbd>
+                    </form>
+                    <div class="dropdown">
+                        <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            aria-label="Notifications">
+                            <i class="bi bi-bell"></i>
+                            <span class="dot"></span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end p-2" style="width: 290px;">
+                            <div class="d-flex align-items-center justify-content-between px-2 py-1">
+                                <strong class="font-bold" style="font-size:.82rem;">Notifications</strong>
+                                <span class="status-badge pending">3 new</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex gap-2 py-2" href="transactions.html">
+                                <i class="bi bi-credit-card text-brand"></i>
+                                <span><strong class="d-block" style="font-size:.78rem;">Payment failed</strong><small
+                                        class="text-muted">Loop Finance · retry scheduled</small></span>
+                            </a>
+                            <a class="dropdown-item d-flex gap-2 py-2" href="customers.html">
+                                <i class="bi bi-stars text-warning"></i>
+                                <span><strong class="d-block" style="font-size:.78rem;">New trial started</strong><small
+                                        class="text-muted">Nori Health · Scale plan</small></span>
+                            </a>
+                            <a class="dropdown-item d-flex gap-2 py-2" href="insights.html">
+                                <i class="bi bi-graph-up-arrow text-success"></i>
+                                <span><strong class="d-block" style="font-size:.78rem;">Weekly report ready</strong><small
+                                        class="text-muted">Revenue is up 12.4% this month</small></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <button class="profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="avatar">SS</span>
+                            <span class="profile-meta">
+                                <span class="profile-name">Siddhant Sapkal</span>
+                                <span class="profile-role">Workspace owner</span>
+                            </span>
+                            <i class="bi bi-chevron-down ms-1" style="font-size:.65rem;"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a class="dropdown-item" href="settings.html"><i class="bi bi-person me-2"></i>Profile
+                                settings</a>
+                            <a class="dropdown-item" href="settings.html"><i class="bi bi-sliders me-2"></i>Workspace
+                                preferences</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="auth-login.html"><i
+                                    class="bi bi-box-arrow-right me-2"></i>Sign out</a>
+                        </div>
+                    </div>
+                </div>
             </header>
             {% block content %}{% endblock %}
             {% include '../partials/footer.html' %}
@@ -31,7 +94,7 @@
     </div>
     <script src="assets/static/js/components/dark.js"></script>
     <script src="assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-    
+
     {% if isDev %}
     <script src="assets/js/app.js" type="module"></script>
     {% else %}

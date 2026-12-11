@@ -1,19 +1,24 @@
 {
-  "name": "mazer",
-  "version": "2.3.1",
-  "description": "Free and Open-source Bootstrap 5 Admin Dashboard Template and Landing Page",
+  "name": "nimbus-analytics-dashboard",
+  "version": "1.0.0",
+  "description": "Nimbus Analytics — a data-driven subscription dashboard built on the Mazer Bootstrap 5 admin template.",
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run prettify",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
     "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
-    "prettify": "prettier --write 'dist/*.html'",
+    "prettify": "prettier --write \"dist/**/*.html\"",
     "zip": "bestzip template.zip dist/*",
     "preview": "vite preview"
   },
-  "author": "zuramai",
+  "author": "Siddhant Sapkal",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SiddhantSapkal/nimbus-analytics-dashboard.git"
+  },
+  "homepage": "https://github.com/SiddhantSapkal/nimbus-analytics-dashboard#readme",
   "type": "module",
   "keywords": [
     "bootstrap",

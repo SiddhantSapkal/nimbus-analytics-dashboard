@@ -1,0 +1,189 @@
+{% set title = 'Insights' %}
+{% set eyebrow = 'Workspace · Analytics' %}
+{% set filename = 'insights.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div class="page-intro">
+        <div class="intro-copy">
+            <h1>Revenue intelligence</h1>
+            <p>Understand what is driving growth, retention and expansion across your customer base.</p>
+        </div>
+        <div class="intro-actions">
+            <span class="status-badge active"><i class="bi bi-calendar3"></i> Q4 2026</span>
+            <button class="btn btn-outline-secondary" type="button" id="print-insights">
+                <i class="bi bi-printer me-2"></i>Print report
+            </button>
+            <a class="btn btn-primary" href="customers.html">
+                <i class="bi bi-people me-2"></i>Explore customers
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Starting MRR</span>
+                <strong id="insight-starting">—</strong>
+                <span class="tile-delta"><i class="bi bi-calendar-check"></i> October 2026</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Net new MRR</span>
+                <strong id="insight-net">—</strong>
+                <span class="tile-delta"><i class="bi bi-arrow-up-right"></i> new + expansion</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Churned MRR</span>
+                <strong id="insight-churn">—</strong>
+                <span class="tile-delta negative"><i class="bi bi-arrow-down-right"></i> recoverable revenue</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Net promoter score</span>
+                <strong id="insight-nps">—</strong>
+                <span class="tile-delta" id="insight-nps-sub"><i class="bi bi-emoji-smile"></i> promoters minus detractors</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-xl-7">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">MRR movement</h2>
+                        <p class="panel-sub">How revenue changed from new business, expansion and churn.</p>
+                    </div>
+                    <span class="status-badge active">October → December</span>
+                </div>
+                <div class="panel-body">
+                    <div id="mrr-movement-chart" class="chart-box" style="min-height:270px;"></div>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-5">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Customer sentiment</h2>
+                        <p class="panel-sub">NPS survey results from the last 30 days.</p>
+                    </div>
+                    <span class="status-badge active" id="nps-responses">— responses</span>
+                </div>
+                <div class="panel-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div id="nps-chart" style="width:155px;min-height:155px;"></div>
+                        <div class="flex-grow-1">
+                            <div class="nps-score text-start">
+                                <strong id="nps-score">—</strong>
+                                <span>Net promoter score</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nps-bars mt-3" id="nps-bars">
+                        <div class="skeleton" style="height:18px;"></div>
+                        <div class="skeleton" style="height:18px;"></div>
+                        <div class="skeleton" style="height:18px;"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-xl-7">
+            <section class="panel table-card">
+                <div class="panel-head pb-3">
+                    <div>
+                        <h2 class="panel-title">Retention cohorts</h2>
+                        <p class="panel-sub">Percentage of each monthly cohort still active.</p>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table cohort-table">
+                        <thead id="cohort-head"></thead>
+                        <tbody id="cohort-body">
+                            {% for i in range(0, 4) %}
+                            <tr>
+                                <td><div class="skeleton" style="width:70px;height:10px;"></div></td>
+                                <td><div class="skeleton mx-auto" style="width:26px;height:10px;"></div></td>
+                                {% for j in range(0, 6) %}
+                                <td><div class="skeleton mx-auto" style="width:36px;height:23px;border-radius:7px;"></div></td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-5">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Revenue by region</h2>
+                        <p class="panel-sub">Where your recurring revenue comes from.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="region-list" id="region-list">
+                        {% for i in range(0, 5) %}
+                        <div>
+                            <div class="skeleton mb-2" style="width:100%;height:10px;"></div>
+                            <div class="skeleton" style="width:100%;height:8px;border-radius:20px;"></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-xl-8">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Revenue by plan</h2>
+                        <p class="panel-sub">Stacked MRR contribution over the last six months.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="revenue-plan-chart" class="chart-box" style="min-height:300px;"></div>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-4">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Feature adoption</h2>
+                        <p class="panel-sub">Share of active workspaces using each feature.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="feature-list" id="feature-list">
+                        {% for i in range(0, 5) %}
+                        <div>
+                            <div class="skeleton mb-2" style="width:100%;height:10px;"></div>
+                            <div class="skeleton" style="width:100%;height:6px;border-radius:20px;"></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/pages/insights.js"></script>
+{% endblock %}

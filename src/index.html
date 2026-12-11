@@ -1,324 +1,236 @@
-{% set title = 'Dashboard' %}
+{% set title = 'Overview' %}
+{% set eyebrow = 'Nimbus workspace' %}
 {% set filename = 'index.html' %}
 
 {% extends 'src/layouts/master.html' %}
 
-{% block styles %}
-<link rel="stylesheet" href="/assets/scss/iconly.scss">
-{% endblock %}
-
 {% block content %}
-<div class="page-heading">
-    <h3>Profile Statistics</h3>
-</div> 
-<div class="page-content"> 
-    <section class="row">
-        <div class="col-12 col-lg-9">
-            <div class="row">
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon purple mb-2">
-                                        <i class="iconly-boldShow"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Profile Views</h6>
-                                    <h6 class="font-extrabold mb-0">112.000</h6>
-                                </div>
-                            </div> 
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card"> 
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon blue mb-2">
-                                        <i class="iconly-boldProfile"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Followers</h6>
-                                    <h6 class="font-extrabold mb-0">183.000</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon green mb-2">
-                                        <i class="iconly-boldAdd-User"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Following</h6>
-                                    <h6 class="font-extrabold mb-0">80.000</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon red mb-2">
-                                        <i class="iconly-boldBookmark"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Saved Post</h6>
-                                    <h6 class="font-extrabold mb-0">112</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<div class="page-content">
+    <div class="page-intro">
+        <div class="intro-copy">
+            <h1>Good morning, Siddhant <span aria-hidden="true">👋</span></h1>
+            <p>Here’s how Nimbus is performing in <strong>{{ 'December 2026' }}</strong>.</p>
+        </div>
+        <div class="intro-actions">
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <i class="bi bi-calendar3 me-2"></i>Last 12 months
+                </button>
+                <ul class="dropdown-menu">
+                    <li><button class="dropdown-item" type="button" data-range="12">Last 12 months</button></li>
+                    <li><button class="dropdown-item" type="button" data-range="6">Last 6 months</button></li>
+                    <li><button class="dropdown-item" type="button" data-range="3">Last quarter</button></li>
+                </ul>
             </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
-                        </div>
-                        <div class="card-body">
-                            <div id="chart-profile-visit"></div>
-                        </div>
-                    </div>
-                </div>
+            <button class="btn btn-outline-secondary" type="button" id="download-dashboard">
+                <i class="bi bi-download me-2"></i>Export
+            </button>
+            <a href="insights.html" class="btn btn-primary">
+                <i class="bi bi-stars me-2"></i>View insights
+            </a>
+        </div>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid" aria-busy="true" aria-label="Key performance indicators">
+        {% for i in range(0, 4) %}
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <div class="skeleton" style="width:38px;height:38px;border-radius:11px;"></div>
+                <div class="skeleton" style="width:54px;height:20px;border-radius:20px;"></div>
             </div>
-            <div class="row">
-                <div class="col-12 col-xl-4">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-primary" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Europe</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">862</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-europe"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">America</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">375</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-america"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">India</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">625</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-india"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-danger" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Indonesia</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">1025</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-indonesia"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-xl-8">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Latest Comments</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover table-lg">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Comment</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/5.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Cantik</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Congratulations on your graduation!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/2.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Ganteng</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Wow amazing design! Can you make another tutorial for
-                                                    this design?</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/8.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Singh Eknoor</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">What a stunning design! You are so talented and creative!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/3.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Rani Jhadav</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">I love your design! It’s so beautiful and unique! How did you learn to do this?</p>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="skeleton mb-2" style="width:62%;height:11px;"></div>
+            <div class="skeleton mb-3" style="width:47%;height:23px;"></div>
+            <div class="d-flex justify-content-between align-items-end">
+                <div class="skeleton" style="width:42%;height:9px;"></div>
+                <div class="skeleton" style="width:92px;height:34px;"></div>
             </div>
         </div>
-        <div class="col-12 col-lg-3">
-            <div class="card">
-                <div class="card-body py-4 px-4">
-                    <div class="d-flex align-items-center">
-                        <div class="avatar avatar-xl">
-                            <img src="assets/static/images/faces/1.jpg" alt="Face 1">
-                        </div>
-                        <div class="ms-3 name">
-                            <h5 class="font-bold">John Duck</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
-                        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-xl-8">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Revenue overview</h2>
+                        <p class="panel-sub">Monthly recurring revenue compared with the previous year.</p>
+                    </div>
+                    <div class="segmented" id="revenue-range" role="group" aria-label="Revenue chart range">
+                        <button type="button" data-range="6">6M</button>
+                        <button type="button" data-range="12" class="active">12M</button>
                     </div>
                 </div>
-            </div>
-            <div class="card">
-                <div class="card-header">
-                    <h4>Recent Messages</h4>
-                </div>
-                <div class="card-content pb-4">
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/4.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Hank Schrader</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
-                        </div>
+                <div class="panel-body">
+                    <div class="revenue-total mb-1">
+                        <strong id="revenue-total">—</strong>
+                        <span><i class="bi bi-arrow-up-right"></i> <span id="revenue-change">—</span> vs. last year</span>
                     </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/5.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Dean Winchester</h5>
-                            <h6 class="text-muted mb-0">@imdean</h6>
-                        </div>
-                    </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/1.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">John Dodol</h5>
-                            <h6 class="text-muted mb-0">@dodoljohn</h6>
-                        </div>
-                    </div>
-                    <div class="px-4">
-                        <button class='btn btn-block btn-xl btn-outline-primary font-bold mt-3'>Start Conversation</button>
-                    </div>
+                    <p class="text-muted mb-3" style="font-size:.75rem;">Recurring revenue, net of discounts and credits.</p>
+                    <div id="revenue-chart" class="chart-box" style="min-height:278px;"></div>
                 </div>
-            </div> 
-            <div class="card">
-                <div class="card-header">
-                    <h4>Visitors Profile</h4>
-                </div>
-                <div class="card-body">
-                    <div id="chart-visitors-profile"></div>
-                </div>
-            </div>
+            </section>
         </div>
-    </section>
+        <div class="col-12 col-xl-4">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Plan mix</h2>
+                        <p class="panel-sub">Active subscriptions by plan.</p>
+                    </div>
+                    <span class="status-badge active">Healthy</span>
+                </div>
+                <div class="panel-body">
+                    <div id="plan-mix-chart" class="chart-box" style="min-height:212px;"></div>
+                    <div class="legend-list" id="plan-legend"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-xl-7">
+            <section class="panel table-card">
+                <div class="panel-head pb-2">
+                    <div>
+                        <h2 class="panel-title">Recent transactions</h2>
+                        <p class="panel-sub">Latest invoices across all plans.</p>
+                    </div>
+                    <a href="transactions.html" class="panel-link">View all <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Plan</th>
+                                <th>Date</th>
+                                <th class="text-end">Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-transactions">
+                            {% for i in range(0, 5) %}
+                            <tr>
+                                <td>
+                                    <div class="customer-cell">
+                                        <div class="skeleton" style="width:34px;height:34px;border-radius:10px;"></div>
+                                        <div style="flex:1;">
+                                            <div class="skeleton mb-1" style="width:105px;height:10px;"></div>
+                                            <div class="skeleton" style="width:70px;height:8px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><div class="skeleton" style="width:52px;height:18px;"></div></td>
+                                <td><div class="skeleton" style="width:62px;height:10px;"></div></td>
+                                <td><div class="skeleton ms-auto" style="width:52px;height:10px;"></div></td>
+                                <td><div class="skeleton" style="width:58px;height:18px;"></div></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-5">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Recent activity</h2>
+                        <p class="panel-sub">What changed in your workspace.</p>
+                    </div>
+                    <span class="icon-btn" style="pointer-events:none;"><i class="bi bi-activity"></i></span>
+                </div>
+                <div class="panel-body" style="padding-top:22px;">
+                    <ul class="activity-list" id="activity-list">
+                        {% for i in range(0, 5) %}
+                        <li>
+                            <div class="skeleton" style="width:29px;height:29px;border-radius:9px;flex-shrink:0;"></div>
+                            <div style="flex:1;">
+                                <div class="skeleton mb-1" style="width:82%;height:10px;"></div>
+                                <div class="skeleton mb-1" style="width:57%;height:9px;"></div>
+                                <div class="skeleton" style="width:38%;height:8px;"></div>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-lg-4">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Acquisition channels</h2>
+                        <p class="panel-sub">Share of new signups this quarter.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="channel-list" id="channels-list">
+                        {% for i in range(0, 4) %}
+                        <div>
+                            <div class="skeleton mb-2" style="width:100%;height:10px;"></div>
+                            <div class="skeleton" style="width:100%;height:7px;border-radius:20px;"></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-lg-4">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Top customers</h2>
+                        <p class="panel-sub">Highest revenue accounts.</p>
+                    </div>
+                    <a href="customers.html" class="panel-link">All</a>
+                </div>
+                <div class="panel-body" style="padding-top:9px;">
+                    <div id="top-customers">
+                        {% for i in range(0, 5) %}
+                        <div class="top-customer">
+                            <div class="skeleton" style="width:20px;height:10px;"></div>
+                            <div class="skeleton" style="width:33px;height:33px;border-radius:10px;"></div>
+                            <div style="flex:1;">
+                                <div class="skeleton mb-1" style="width:98px;height:9px;"></div>
+                                <div class="skeleton" style="width:58px;height:8px;"></div>
+                            </div>
+                            <div class="skeleton" style="width:48px;height:11px;"></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-lg-4">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Monthly goals</h2>
+                        <p class="panel-sub">Progress toward December targets.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="goal-list" id="goals-list">
+                        {% for i in range(0, 3) %}
+                        <div>
+                            <div class="skeleton mb-2" style="width:100%;height:10px;"></div>
+                            <div class="skeleton" style="width:100%;height:7px;border-radius:20px;"></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
 </div>
 {% endblock %}
+
 {% block js %}
-<!-- Need: Apexcharts -->
-<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
-<script src="assets/static/js/pages/dashboard.js"></script>
+<script type="module" src="assets/js/pages/dashboard.js"></script>
 {% endblock %}

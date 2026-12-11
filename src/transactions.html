@@ -1,0 +1,130 @@
+{% set title = 'Transactions' %}
+{% set eyebrow = 'Workspace · Billing' %}
+{% set filename = 'transactions.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div class="page-intro">
+        <div class="intro-copy">
+            <h1>Billing & invoices</h1>
+            <p>Track subscription payments, failed charges and refunds in one place.</p>
+        </div>
+        <div class="intro-actions">
+            <button class="btn btn-outline-secondary" type="button" id="export-transactions">
+                <i class="bi bi-download me-2"></i>Export CSV
+            </button>
+            <a class="btn btn-primary" href="customers.html">
+                <i class="bi bi-people me-2"></i>View customers
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Collected</span>
+                <strong id="stat-paid">—</strong>
+                <span class="tile-delta"><i class="bi bi-check-circle"></i> <span id="stat-paid-count">—</span> payments</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Pending</span>
+                <strong id="stat-pending">—</strong>
+                <span class="tile-delta" style="color:#d97706;"><i class="bi bi-clock"></i> awaiting settlement</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Failed</span>
+                <strong id="stat-failed">—</strong>
+                <span class="tile-delta negative"><i class="bi bi-x-circle"></i> requires retry</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Refunded</span>
+                <strong id="stat-refunded">—</strong>
+                <span class="tile-delta" style="color:#64748b;"><i class="bi bi-arrow-counterclockwise"></i> this period</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="panel table-card">
+        <div class="filter-bar">
+            <div class="filter-search">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control" id="transaction-search"
+                    placeholder="Search invoice, customer or company…" aria-label="Search transactions" autocomplete="off">
+            </div>
+            <select class="form-select" id="transaction-status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="paid">Paid</option>
+                <option value="pending">Pending</option>
+                <option value="failed">Failed</option>
+                <option value="refunded">Refunded</option>
+            </select>
+            <select class="form-select" id="transaction-plan" aria-label="Filter by plan">
+                <option value="">All plans</option>
+                <option value="Starter">Starter</option>
+                <option value="Growth">Growth</option>
+                <option value="Scale">Scale</option>
+                <option value="Enterprise">Enterprise</option>
+            </select>
+            <span class="filter-count" id="transaction-count">Loading transactions…</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Customer</th>
+                        <th>Plan</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th class="text-end">Amount</th>
+                        <th>Status</th>
+                        <th><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody id="transactions-body">
+                    {% for i in range(0, 8) %}
+                    <tr>
+                        <td><div class="skeleton" style="width:58px;height:10px;"></div></td>
+                        <td>
+                            <div class="customer-cell">
+                                <div class="skeleton" style="width:34px;height:34px;border-radius:10px;"></div>
+                                <div style="flex:1;">
+                                    <div class="skeleton mb-1" style="width:95px;height:10px;"></div>
+                                    <div class="skeleton" style="width:72px;height:8px;"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><div class="skeleton" style="width:50px;height:18px;"></div></td>
+                        <td><div class="skeleton" style="width:83px;height:10px;"></div></td>
+                        <td><div class="skeleton" style="width:58px;height:10px;"></div></td>
+                        <td><div class="skeleton ms-auto" style="width:54px;height:10px;"></div></td>
+                        <td><div class="skeleton" style="width:58px;height:18px;"></div></td>
+                        <td><div class="skeleton" style="width:24px;height:24px;border-radius:7px;"></div></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <p id="transaction-range">Loading…</p>
+            <nav aria-label="Transaction pagination">
+                <ul class="pagination" id="transaction-pagination"></ul>
+            </nav>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/pages/transactions.js"></script>
+{% endblock %}

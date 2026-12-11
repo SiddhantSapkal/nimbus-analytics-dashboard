@@ -56,3 +56,11 @@ html[data-bs-theme="dark"] {
     @import "./mazer-dark";
     @import "~bootstrap/scss/utilities";
 }
+
+// The block above re-imports Bootstrap and Mazer with a dark-theme ancestor
+// selector, which gives those rules higher specificity than the Nimbus layer.
+// Re-scope the Nimbus layer for dark mode so branded components (buttons,
+// forms, menus, tables and the custom layout) keep their styling.
+html[data-bs-theme="dark"] {
+    @import "./../../components/nimbus";
+}

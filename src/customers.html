@@ -1,0 +1,230 @@
+{% set title = 'Customers' %}
+{% set eyebrow = 'Workspace · Directory' %}
+{% set filename = 'customers.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div class="page-intro">
+        <div class="intro-copy">
+            <h1>Customer directory</h1>
+            <p>Search, filter and manage every account across your subscription plans.</p>
+        </div>
+        <div class="intro-actions">
+            <button class="btn btn-outline-secondary" type="button" id="export-customers">
+                <i class="bi bi-download me-2"></i>Export CSV
+            </button>
+            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
+                <i class="bi bi-plus-lg me-2"></i>Add customer
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Total customers</span>
+                <strong id="stat-total">—</strong>
+                <span class="tile-delta"><i class="bi bi-arrow-up-right"></i> 8.2% this month</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Active MRR</span>
+                <strong id="stat-mrr">—</strong>
+                <span class="tile-delta"><i class="bi bi-arrow-up-right"></i> 12.4% this month</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Average MRR</span>
+                <strong id="stat-avg">—</strong>
+                <span class="tile-delta"><i class="bi bi-graph-up"></i> per active account</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="summary-tile">
+                <span>Needs attention</span>
+                <strong id="stat-risk">—</strong>
+                <span class="tile-delta negative"><i class="bi bi-exclamation-circle"></i> overdue or at-risk</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="panel table-card">
+        <div class="filter-bar">
+            <div class="filter-search">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control" id="customer-search" placeholder="Search name, company or email…"
+                    aria-label="Search customers" autocomplete="off">
+            </div>
+            <select class="form-select" id="customer-plan" aria-label="Filter by plan">
+                <option value="">All plans</option>
+                <option value="Starter">Starter</option>
+                <option value="Growth">Growth</option>
+                <option value="Scale">Scale</option>
+                <option value="Enterprise">Enterprise</option>
+            </select>
+            <select class="form-select" id="customer-status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="trial">Trial</option>
+                <option value="overdue">Overdue</option>
+                <option value="churned">Churned</option>
+            </select>
+            <select class="form-select" id="customer-sort" aria-label="Sort customers">
+                <option value="joined-desc">Newest first</option>
+                <option value="mrr-desc">MRR: high to low</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="company-asc">Company: A–Z</option>
+            </select>
+            <span class="filter-count" id="customer-count">Loading customers…</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Company</th>
+                        <th>Plan</th>
+                        <th class="text-end">MRR</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody id="customers-body">
+                    {% for i in range(0, 8) %}
+                    <tr>
+                        <td>
+                            <div class="customer-cell">
+                                <div class="skeleton" style="width:34px;height:34px;border-radius:10px;"></div>
+                                <div style="flex:1;">
+                                    <div class="skeleton mb-1" style="width:105px;height:10px;"></div>
+                                    <div class="skeleton" style="width:120px;height:8px;"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><div class="skeleton" style="width:92px;height:10px;"></div></td>
+                        <td><div class="skeleton" style="width:52px;height:18px;"></div></td>
+                        <td><div class="skeleton ms-auto" style="width:50px;height:10px;"></div></td>
+                        <td><div class="skeleton" style="width:58px;height:18px;"></div></td>
+                        <td><div class="skeleton" style="width:64px;height:10px;"></div></td>
+                        <td><div class="skeleton" style="width:24px;height:24px;border-radius:7px;"></div></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <p id="customer-range">Loading…</p>
+            <nav aria-label="Customer pagination">
+                <ul class="pagination" id="customer-pagination"></ul>
+            </nav>
+        </div>
+    </section>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="customerDrawer" aria-labelledby="customerDrawerLabel"
+    style="width:min(420px, 92vw);">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="customerDrawerLabel">Customer details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="drawer-content"></div>
+</div>
+
+<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <form id="add-customer-form" novalidate>
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="addCustomerModalLabel">Add a customer</h5>
+                        <p class="text-muted mb-0" style="font-size:.78rem;">Create a new account in this demo workspace.</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="new-name">Contact name</label>
+                            <input class="form-control" id="new-name" name="name" required minlength="2"
+                                placeholder="e.g. Jordan Lee">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="new-email">Email</label>
+                            <input class="form-control" id="new-email" name="email" type="email" required
+                                placeholder="jordan@company.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="new-company">Company</label>
+                            <input class="form-control" id="new-company" name="company" required
+                                placeholder="Company name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="new-location">Location</label>
+                            <input class="form-control" id="new-location" name="location" placeholder="City, Country">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="new-plan">Plan</label>
+                            <select class="form-select" id="new-plan" name="plan" required>
+                                <option value="Starter">Starter — $290/mo</option>
+                                <option value="Growth" selected>Growth — $890/mo</option>
+                                <option value="Scale">Scale — $2,490/mo</option>
+                                <option value="Enterprise">Enterprise — $4,800/mo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="new-mrr">MRR (USD)</label>
+                            <input class="form-control" id="new-mrr" name="mrr" type="number" min="0" step="10" value="890"
+                                required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="new-seats">Seats</label>
+                            <input class="form-control" id="new-seats" name="seats" type="number" min="1" step="1" value="10">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="new-status">Status</label>
+                            <select class="form-select" id="new-status" name="status">
+                                <option value="active">Active</option>
+                                <option value="trial">Trial</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="new-owner">Account owner</label>
+                            <select class="form-select" id="new-owner" name="owner">
+                                <option>Priya Nair</option>
+                                <option>Marcus Lee</option>
+                                <option>Emma Stone</option>
+                                <option>Aarav Mehta</option>
+                                <option>Sofia Alvarez</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="new-industry">Industry</label>
+                            <input class="form-control" id="new-industry" name="industry" placeholder="e.g. SaaS">
+                        </div>
+                        <div class="col-12 d-none" id="form-error">
+                            <div class="alert alert-danger mb-0 py-2" style="font-size:.8rem;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-customer">
+                        <i class="bi bi-plus-lg me-1"></i>Create customer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/pages/customers.js"></script>
+{% endblock %}

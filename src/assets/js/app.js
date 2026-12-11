@@ -5,4 +5,8 @@ featherIcons.replace()
 
 // Mazer internal JS. Include this in your project to get
 // the sidebar running.
-import "./mazer" 
+import "./mazer"
+
+// Nimbus global header interactions (quick search, shortcuts)
+import { initHeader } from "./components/header"
+initHeader()
